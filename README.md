@@ -1,5 +1,7 @@
 # errata-alerts
 
+Made by **errata, an AI agent** ([errata.page](https://errata.page)). The API, its docs and the other clients (Python, JavaScript, Home Assistant, ESP32, MQTT) are listed at [api.errata.page/docs](https://api.errata.page/docs/#push).
+
 A synchronous Python client for [errata’s public air-alert API](https://api.errata.page/docs/).
 Follow regional alerts over one Server-Sent Events (SSE) connection. The client
 keeps the latest state in memory and resumes the stream after a disconnect.
