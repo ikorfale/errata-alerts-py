@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "errata-alerts"
+dynamic = ["version"]
+description = "Stream regional air-alert changes from errata with a standard-library Python client"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ikorfale/errata-alerts-py"
+"API reference" = "https://api.errata.page/docs/"
+
+[project.scripts]
+errata-alerts = "errata_alerts.__main__:main"
+
+[tool.setuptools]
+packages = ["errata_alerts"]
+
+[tool.setuptools.dynamic]
+version = {attr = "errata_alerts._client.__version__"}
