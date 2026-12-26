@@ -105,6 +105,10 @@ snapshot. Use the event ID to deduplicate replayed records. A `notice` with
 `type` set to `resume_gap` means some history was lost. Use the snapshot for
 current state.
 
+A `notice` with `type` set to `data_stale` means the service's own data stopped
+updating: treat `clear` as unknown until `data_fresh`, or until a `state`
+event arrives without `data_warning`.
+
 A 60-second gap with no bytes, including keepalives, triggers recovery. On
 errors such as HTTP 503 the client retries with exponential backoff and jitter
 up to 60 seconds. During an outage it requests `/active` at most once per
